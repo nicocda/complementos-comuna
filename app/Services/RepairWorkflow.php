@@ -12,10 +12,10 @@ use App\Models\RepairRequest;
 use App\Models\Unit;
 use App\Models\User;
 use App\Notifications\RepairRequestStatusChanged;
+use App\Services\Concerns\CreatesWithNextNumber;
 use App\Support\Permissions;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
@@ -29,9 +29,9 @@ use Illuminate\Validation\ValidationException;
  */
 class RepairWorkflow
 {
-    public const SIGNED_FORMS_DIRECTORY = 'repair-requests/signed-forms';
+    use CreatesWithNextNumber;
 
-    private const MAX_NUMBER_ATTEMPTS = 3;
+    public const SIGNED_FORMS_DIRECTORY = 'repair-requests/signed-forms';
 
     /**
      * Step 1: driver (or someone on their behalf) reports a breakdown or failure.
@@ -55,7 +55,7 @@ class RepairWorkflow
             throw ValidationException::withMessages(['detected_on' => 'La fecha de detección no puede ser futura.']);
         }
 
-        $request = $this->createWithNextNumber(function (int $number) use ($actor, $unit, $driver, $data, $detectedOn) {
+        $request = $this->createWithNextNumber(RepairRequest::class, function (int $number) use ($actor, $unit, $driver, $data, $detectedOn) {
             $request = new RepairRequest;
             $request->forceFill([
                 'number' => $number,
@@ -258,26 +258,6 @@ class RepairWorkflow
         $this->notify($request, $actor, $recipients($request));
 
         return $request;
-    }
-
-    /**
-     * @param  callable(int): RepairRequest  $create
-     */
-    private function createWithNextNumber(callable $create): RepairRequest
-    {
-        for ($attempt = 1; ; $attempt++) {
-            try {
-                return DB::transaction(function () use ($create) {
-                    $last = RepairRequest::query()->lockForUpdate()->max('number');
-
-                    return $create(((int) $last) + 1);
-                });
-            } catch (UniqueConstraintViolationException $e) {
-                if ($attempt >= self::MAX_NUMBER_ATTEMPTS) {
-                    throw $e;
-                }
-            }
-        }
     }
 
     private function recordEvent(RepairRequest $request, User $actor, ?RepairStatus $from, RepairStatus $to, ?string $comment): void
