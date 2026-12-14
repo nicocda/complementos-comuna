@@ -12,6 +12,16 @@ Stack: Laravel 13, Filament 5 (panel), spatie/laravel-permission, MySQL en produ
 - **Conductores**: pueden estar vinculados a un usuario del sistema y tener varias unidades asignadas.
 - **Importar planilla**: CSV con columnas `NRO;TIPO;VEHICULO;NRO2;VEHICULO2;CONDUCTOR`. Ver [docs/plantilla-flota.csv](docs/plantilla-flota.csv). Si se vuelve a importar, actualiza sin duplicar.
 
+### Mensajes
+
+Chat interno para todos los usuarios activos: conversaciones de a dos y un canal general.
+
+- El punto verde indica quién tiene el panel abierto.
+- Los mensajes quedan guardados: quien está desconectado los ve al entrar.
+- Un mensaje directo a alguien desconectado le manda un email (solo el primero sin leer, y sin el texto).
+- No usa WebSockets (el hosting compartido no los permite): la conversación abierta se actualiza cada 4 segundos y el contador de la barra superior cada 30.
+- Cada conversación directa la leen solo sus dos participantes. Los mensajes no se editan ni se borran.
+
 ### Reparaciones
 
 Flujo según el procedimiento:
@@ -72,4 +82,4 @@ Ver [docs/despliegue-hostinger.md](docs/despliegue-hostinger.md).
 
 ## Datos personales
 
-La base contiene nombres de empleados, asignaciones de vehículos y patentes. **No** se versionan planillas reales ni dumps de la base: la flota se carga desde la app con "Importar planilla".
+La base contiene nombres de empleados, asignaciones de vehículos, patentes y los mensajes del chat (sin cifrar: quien administre la base puede leerlos). **No** se versionan planillas reales ni dumps de la base: la flota se carga desde la app con "Importar planilla".
