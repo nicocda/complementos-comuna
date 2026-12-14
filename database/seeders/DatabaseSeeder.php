@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             Permissions::ROLE_SUPERIOR => 'superior@demo.test',
             Permissions::ROLE_SUPERVISOR => 'encargado@demo.test',
             Permissions::ROLE_DRIVER => 'conductor@demo.test',
+            Permissions::ROLE_PLANNER => 'planificacion@demo.test',
         ];
 
         foreach ($demoUsers as $role => $email) {
