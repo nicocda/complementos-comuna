@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\ChatPage;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -32,7 +33,11 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->passwordReset()
             ->profile(isSimple: false)
-            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => Blade::render('@livewire(\App\Livewire\ChatIndicator::class)'))
+            ->renderHook(PanelsRenderHook::BODY_END, fn (): string => auth()->check()
+                ? Blade::render('@livewire(\App\Livewire\ChatWidget::class, ["headless" => $headless])', [
+                    'headless' => request()->routeIs(ChatPage::getRouteName()),
+                ])
+                : '')
             ->databaseNotifications()
             ->databaseNotificationsPollingInterval('60s')
             ->colors([

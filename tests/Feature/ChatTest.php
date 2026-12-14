@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Filament\Pages\ChatPage;
-use App\Livewire\ChatIndicator;
+use App\Livewire\ChatWidget;
 use App\Models\ChatMessage;
 use App\Models\User;
 use App\Notifications\NewChatMessage;
@@ -175,15 +175,63 @@ class ChatTest extends TestCase
         $this->assertSame(0, ChatMessage::query()->count());
     }
 
-    public function test_top_bar_marks_presence_and_shows_unread(): void
+    public function test_floating_window_marks_presence_and_shows_unread(): void
     {
         $this->chat->send($this->ana, $this->beto, 'Hola');
         $this->actingAs($this->beto);
 
-        Livewire::test(ChatIndicator::class)->assertSee('1 sin leer');
+        Livewire::test(ChatWidget::class)
+            ->assertSee('Chat (1 sin leer)')
+            ->assertDontSee('Canal general');
 
         $this->assertTrue($this->beto->refresh()->isOnline());
-        $this->get('/admin')->assertOk()->assertSee('Mensajes');
-        $this->get('/admin/mensajes')->assertOk();
+        $this->get('/admin')->assertOk()->assertSee('Chat (1 sin leer)');
+    }
+
+    public function test_floating_window_reads_only_what_it_shows(): void
+    {
+        $this->chat->send($this->ana, $this->beto, 'Hola Beto');
+        $this->actingAs($this->beto);
+
+        $widget = Livewire::test(ChatWidget::class)
+            ->call('toggle')
+            ->assertSee('Canal general')
+            ->assertDontSee('Hola Beto')
+            ->call('refreshChat');
+        $this->assertSame(1, $this->chat->unreadTotal($this->beto->refresh()));
+
+        $widget->call('open', $this->ana->id)->assertSee('Hola Beto');
+        $this->assertSame(0, $this->chat->unreadTotal($this->beto->refresh()));
+
+        $widget->call('toggle')->assertDontSee('Hola Beto');
+        $this->chat->send($this->ana, $this->beto, 'Seguís ahí');
+        $widget->call('refreshChat')->assertSee('Chat (1 sin leer)');
+
+        $widget->call('toggle')
+            ->set('body', 'Sí')
+            ->call('send')
+            ->assertHasNoErrors()
+            ->assertSee('Seguís ahí');
+        $this->assertSame(1, $this->chat->unreadTotal($this->ana->refresh()));
+    }
+
+    public function test_floating_window_stays_open_between_pages(): void
+    {
+        $this->actingAs($this->beto);
+        Livewire::test(ChatWidget::class)->call('open', $this->ana->id)->call('toggle');
+
+        Livewire::test(ChatWidget::class)
+            ->assertSet('isOpen', true)
+            ->assertSet('inConversation', true)
+            ->assertSet('with', $this->ana->id);
+    }
+
+    public function test_messages_page_has_no_floating_window_but_keeps_presence(): void
+    {
+        $this->actingAs($this->beto);
+
+        $this->get('/admin/mensajes')->assertOk()->assertSeeLivewire(ChatWidget::class)->assertDontSee('chat-toggle');
+
+        $this->assertTrue($this->beto->refresh()->isOnline());
     }
 }
