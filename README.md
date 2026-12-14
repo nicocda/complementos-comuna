@@ -19,7 +19,8 @@ Chat interno para todos los usuarios activos: conversaciones de a dos y un canal
 - El punto verde indica quién tiene el panel abierto.
 - Los mensajes quedan guardados: quien está desconectado los ve al entrar.
 - Un mensaje directo a alguien desconectado le manda un email (solo el primero sin leer, y sin el texto).
-- No usa WebSockets (el hosting compartido no los permite): la conversación abierta se actualiza cada 4 segundos y el contador de la barra superior cada 30.
+- Hay una ventanita flotante abajo a la derecha en todas las pantallas, con el contador de no leídos. Se minimiza y recuerda qué conversación tenía abierta al cambiar de página.
+- No usa WebSockets (el hosting compartido no los permite): la conversación abierta se actualiza cada 4 segundos y el contador de la ventanita cada 15.
 - Cada conversación directa la leen solo sus dos participantes. Los mensajes no se editan ni se borran.
 
 ### Reparaciones
