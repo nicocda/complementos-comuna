@@ -12,6 +12,24 @@ Stack: Laravel 13, Filament 5 (panel), spatie/laravel-permission, MySQL en produ
 - **Conductores**: pueden estar vinculados a un usuario del sistema y tener varias unidades asignadas.
 - **Importar planilla**: CSV con columnas `NRO;TIPO;VEHICULO;NRO2;VEHICULO2;CONDUCTOR`. Ver [docs/plantilla-flota.csv](docs/plantilla-flota.csv). Si se vuelve a importar, actualiza sin duplicar.
 
+### Propuestas
+
+Seguimiento interno de las propuestas de la comuna.
+
+```text
+Presentada → En evaluación → Aprobada → En ejecución → Completada
+     │             ├──→ Rechazada
+     └──→ Rechazada└──→ En pausa (también desde Aprobada y En ejecución; vuelve adonde estaba)
+```
+
+- **Ficha**: título, descripción, área, barrio o lugar, quién la propone, responsable, prioridad, fecha objetivo y presupuesto estimado.
+- **Bitácora**: qué se hizo, con quién se habló y qué se decidió, con fecha y autor. Se corrige, no se borra.
+- **Acciones**: qué hay que hacer, quién lo hace y cuándo vence. De ahí sale el porcentaje de avance. No se puede completar una propuesta con acciones pendientes.
+- **Historial de cambios**: automático (estados y ediciones).
+- **Vistas**: lista (agrupable por área, con filtros de atrasadas y «donde participo») y tablero kanban por estado.
+
+Rechazar y pausar piden motivo; completar pide un comentario de cierre. Aprobar y rechazar requiere permiso de aprobación. Quien tiene una acción asignada puede cambiar su estado y escribir en la bitácora.
+
 ### Mensajes
 
 Chat interno para todos los usuarios activos: conversaciones de a dos y un canal general.
@@ -49,6 +67,9 @@ Cada cambio queda en el historial (quién, cuándo, comentario) y notifica a qui
 | Superior | Ver todo, autorizar, rechazar o devolver |
 | Encargado | Gestionar flota, cargar avisos, hacer informes, registrar seguimiento |
 | Conductor | Cargar avisos propios y ver solo los suyos (sin costos) |
+| Planificación | Cargar y gestionar propuestas |
+
+En Propuestas, además: Superior ve, carga, aprueba y rechaza; Encargado ve y carga; Conductor no tiene acceso.
 
 Los permisos se definen en [app/Support/Permissions.php](app/Support/Permissions.php). Para agregar un módulo nuevo, sumá sus permisos con prefijo (`modulo.accion`) y corré `php artisan db:seed --class=RolesAndPermissionsSeeder`.
 
@@ -83,4 +104,4 @@ Ver [docs/despliegue-hostinger.md](docs/despliegue-hostinger.md).
 
 ## Datos personales
 
-La base contiene nombres de empleados, asignaciones de vehículos, patentes y los mensajes del chat (sin cifrar: quien administre la base puede leerlos). **No** se versionan planillas reales ni dumps de la base: la flota se carga desde la app con "Importar planilla".
+La base contiene nombres de empleados, asignaciones de vehículos y patentes; en la bitácora de propuestas, nombres de las personas con las que se habló (no cargar DNI ni teléfonos); y los mensajes del chat (sin cifrar: quien administre la base puede leerlos). **No** se versionan planillas reales ni dumps de la base: la flota se carga desde la app con "Importar planilla".
