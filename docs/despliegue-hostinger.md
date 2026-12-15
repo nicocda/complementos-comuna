@@ -34,7 +34,8 @@ Por SSH:
 mkdir -p ~/apps && cd ~/apps
 git clone <url-del-repo-privado> gestion   # o subir un .zip por el Administrador de archivos y descomprimirlo acá
 cd gestion
-composer install --no-dev --optimize-autoloader
+composer install --no-dev --optimize-autoloader --no-scripts
+php artisan package:discover
 ```
 
 Para que el subdominio sirva `public/`, reemplazá su carpeta (la que anotaste en el paso 1.1) por un enlace simbólico:
@@ -111,6 +112,8 @@ Las notificaciones (campanita del panel y emails) salen por cola. En el hosting 
 
 Si la versión de PHP del cron no es la del sitio, usá la ruta del binario correspondiente; hPanel la muestra en el ejemplo del formulario.
 
+> Hostinger desactiva `proc_open` y `symlink` en PHP. Por eso las tareas de `routes/console.php` son closures (`Schedule::call`) y no `Schedule::command`, que lanza un proceso hijo y falla en silencio. Si agregás una tarea programada, seguí el mismo formato. Por la misma razón `composer install` se corre con `--no-scripts` y después `php artisan package:discover`, y el enlace de `public_html` se crea con `ln -s` desde la terminal.
+
 ## 6. Verificación
 
 - Abrir `https://gestion.cañadarosquin.gob.ar` → debe redirigir a `/admin/login`.
@@ -124,7 +127,8 @@ Si la versión de PHP del cron no es la del sitio, usá la ruta del binario corr
 cd ~/apps/gestion
 php artisan down
 git pull                       # o subir los archivos nuevos
-composer install --no-dev --optimize-autoloader
+composer install --no-dev --optimize-autoloader --no-scripts
+php artisan package:discover
 php artisan migrate --force
 php artisan db:seed --class=RolesAndPermissionsSeeder --force
 php artisan filament:assets

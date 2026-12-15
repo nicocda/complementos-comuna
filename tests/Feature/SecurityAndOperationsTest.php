@@ -6,8 +6,11 @@ use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Models\User;
 use App\Support\Permissions;
+use Illuminate\Console\Scheduling\CallbackEvent;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Role;
@@ -34,11 +37,27 @@ class SecurityAndOperationsTest extends TestCase
             ->assertHeader('X-Robots-Tag', 'noindex, nofollow');
     }
 
+    public function test_scheduled_tasks_run_in_process(): void
+    {
+        $events = collect(app(Schedule::class)->events());
+
+        // Hostinger disables proc_open, which Schedule::command() needs to spawn a child process.
+        $this->assertTrue($events->isNotEmpty());
+        $events->each(fn ($event) => $this->assertInstanceOf(CallbackEvent::class, $event));
+        $this->assertContains('queue-work', $events->map->description->all());
+    }
+
     public function test_queue_is_drained_by_the_scheduler(): void
     {
-        $commands = collect(app(Schedule::class)->events())->pluck('command')->implode("\n");
+        config(['queue.default' => 'database']);
+        dispatch(fn () => Cache::put('queued-job-ran', true));
 
-        $this->assertStringContainsString('queue:work --stop-when-empty', $commands);
+        $this->assertNull(Cache::get('queued-job-ran'));
+
+        $this->artisan('schedule:run')->assertSuccessful();
+
+        $this->assertTrue(Cache::get('queued-job-ran'));
+        $this->assertSame(0, DB::table('jobs')->count());
     }
 
     public function test_admin_creates_user_with_strong_password_and_role(): void
