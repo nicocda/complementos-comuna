@@ -26,6 +26,14 @@ final class Permissions
 
     public const REPAIRS_TRACK = 'reparaciones.seguimiento';
 
+    public const PROPOSALS_VIEW = 'propuestas.ver';
+
+    public const PROPOSALS_CREATE = 'propuestas.cargar';
+
+    public const PROPOSALS_MANAGE = 'propuestas.gestionar';
+
+    public const PROPOSALS_APPROVE = 'propuestas.aprobar';
+
     public const ROLE_ADMIN = 'admin';
 
     public const ROLE_SUPERIOR = 'superior';
@@ -33,6 +41,8 @@ final class Permissions
     public const ROLE_SUPERVISOR = 'encargado';
 
     public const ROLE_DRIVER = 'conductor';
+
+    public const ROLE_PLANNER = 'planificacion';
 
     /**
      * @return list<string>
@@ -48,6 +58,10 @@ final class Permissions
             self::REPAIRS_ASSESS,
             self::REPAIRS_APPROVE,
             self::REPAIRS_TRACK,
+            self::PROPOSALS_VIEW,
+            self::PROPOSALS_CREATE,
+            self::PROPOSALS_MANAGE,
+            self::PROPOSALS_APPROVE,
         ];
     }
 
@@ -62,6 +76,9 @@ final class Permissions
                 self::FLEET_VIEW,
                 self::REPAIRS_VIEW_ALL,
                 self::REPAIRS_APPROVE,
+                self::PROPOSALS_VIEW,
+                self::PROPOSALS_CREATE,
+                self::PROPOSALS_APPROVE,
             ],
             self::ROLE_SUPERVISOR => [
                 self::FLEET_VIEW,
@@ -70,9 +87,16 @@ final class Permissions
                 self::REPAIRS_REPORT,
                 self::REPAIRS_ASSESS,
                 self::REPAIRS_TRACK,
+                self::PROPOSALS_VIEW,
+                self::PROPOSALS_CREATE,
             ],
             self::ROLE_DRIVER => [
                 self::REPAIRS_REPORT,
+            ],
+            self::ROLE_PLANNER => [
+                self::PROPOSALS_VIEW,
+                self::PROPOSALS_CREATE,
+                self::PROPOSALS_MANAGE,
             ],
         ];
     }
@@ -87,6 +111,7 @@ final class Permissions
             self::ROLE_SUPERIOR => 'Superior',
             self::ROLE_SUPERVISOR => 'Encargado',
             self::ROLE_DRIVER => 'Conductor',
+            self::ROLE_PLANNER => 'Planificación',
         ];
     }
 }
