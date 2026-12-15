@@ -114,6 +114,20 @@ Si la versión de PHP del cron no es la del sitio, usá la ruta del binario corr
 
 > Hostinger desactiva `proc_open` y `symlink` en PHP. Por eso las tareas de `routes/console.php` son closures (`Schedule::call`) y no `Schedule::command`, que lanza un proceso hijo y falla en silencio. Si agregás una tarea programada, seguí el mismo formato. Por la misma razón `composer install` se corre con `--no-scripts` y después `php artisan package:discover`, y el enlace de `public_html` se crea con `ln -s` desde la terminal.
 
+## 5 bis. Copia diaria de la base
+
+El script `scripts/backup-db.sh` exporta la base a `~/backups/interno-AAAAMMDD-HHMM.sql.gz` (permisos 600), verifica que el archivo no esté dañado y borra las copias de más de 14 días. Si falla, no toca las anteriores.
+
+*Avanzado → Tareas Cron → Personalizado*, una vez por día (por ejemplo a las 03:00, `0 3 * * *`):
+
+```text
+/bin/bash /home/<usuario>/apps/gestion/scripts/backup-db.sh >> /home/<usuario>/backups/backup.log 2>&1
+```
+
+Las copias quedan en el mismo servidor: protegen de un error propio, no de perder el hosting. Descargá una de vez en cuando (Administrador de archivos o `scp`) y guardala fuera, porque contiene datos personales.
+
+Para restaurar: `gunzip -c ~/backups/<archivo>.sql.gz | mysql -u <usuario> -p <base>`.
+
 ## 6. Verificación
 
 - Abrir `https://gestion.cañadarosquin.gob.ar` → debe redirigir a `/admin/login`.
