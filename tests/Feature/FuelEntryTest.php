@@ -262,7 +262,7 @@ class FuelEntryTest extends TestCase
     {
         $this->actingAs($this->userWithRole(Permissions::ROLE_SUPERVISOR));
 
-        $this->get('/admin')->assertOk()->assertSee('Resumen mensual');
+        $this->get('/admin/reparaciones')->assertOk()->assertSee('Resumen mensual');
     }
 
     public function test_navigation_hides_the_summary_from_who_cannot(): void

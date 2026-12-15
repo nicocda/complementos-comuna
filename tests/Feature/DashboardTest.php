@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\RepairStatus;
+use App\Filament\Resources\RepairRequests\RepairRequestResource;
 use App\Filament\Widgets\RepairOverview;
 use App\Models\RepairRequest;
 use App\Support\Permissions;
@@ -34,7 +35,30 @@ class DashboardTest extends TestCase
             ->assertSee('Pendientes de aprobación')
             ->assertSee('Costo de reparaciones');
 
-        $this->get('/admin')->assertOk()->assertSee('Reparaciones');
+    }
+
+    public function test_supervisor_lands_on_repair_requests_and_has_no_overview_or_proposals(): void
+    {
+        $supervisor = $this->userWithRole(Permissions::ROLE_SUPERVISOR);
+        $this->actingAs($supervisor);
+
+        $this->get('/admin')->assertRedirect(RepairRequestResource::getUrl('index'));
+
+        $this->get('/admin/reparaciones')
+            ->assertOk()
+            ->assertSee('Flota')
+            ->assertSee('Combustibles')
+            ->assertDontSee('Escritorio')
+            ->assertDontSee('Propuestas');
+        $this->get('/admin/propuestas')->assertForbidden();
+        $this->get('/admin/usuarios')->assertForbidden();
+    }
+
+    public function test_roles_that_look_beyond_repairs_keep_the_overview(): void
+    {
+        foreach ([Permissions::ROLE_ADMIN, Permissions::ROLE_SUPERIOR, Permissions::ROLE_PLANNER] as $role) {
+            $this->actingAs($this->userWithRole($role))->get('/admin')->assertOk();
+        }
     }
 
     public function test_driver_does_not_see_costs(): void
