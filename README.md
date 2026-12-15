@@ -30,6 +30,17 @@ Presentada → En evaluación → Aprobada → En ejecución → Completada
 
 Rechazar y pausar piden motivo; completar pide un comentario de cierre. Aprobar y rechazar requiere permiso de aprobación. Quien tiene una acción asignada puede cambiar su estado y escribir en la bitácora.
 
+### Mensajes
+
+Chat interno para todos los usuarios activos: conversaciones de a dos y un canal general.
+
+- El punto verde indica quién tiene el panel abierto.
+- Los mensajes quedan guardados: quien está desconectado los ve al entrar.
+- Un mensaje directo a alguien desconectado le manda un email (solo el primero sin leer, y sin el texto).
+- Hay una ventanita flotante abajo a la derecha en todas las pantallas, con el contador de no leídos. Se minimiza y recuerda qué conversación tenía abierta al cambiar de página.
+- No usa WebSockets (el hosting compartido no los permite): la conversación abierta se actualiza cada 4 segundos y el contador de la ventanita cada 15.
+- Cada conversación directa la leen solo sus dos participantes. Los mensajes no se editan ni se borran.
+
 ### Reparaciones
 
 Flujo según el procedimiento:
@@ -93,4 +104,4 @@ Ver [docs/despliegue-hostinger.md](docs/despliegue-hostinger.md).
 
 ## Datos personales
 
-La base contiene nombres de empleados, asignaciones de vehículos y patentes, y en la bitácora de propuestas, nombres de las personas con las que se habló (no cargar DNI ni teléfonos). **No** se versionan planillas reales ni dumps de la base: la flota se carga desde la app con "Importar planilla".
+La base contiene nombres de empleados, asignaciones de vehículos y patentes; en la bitácora de propuestas, nombres de las personas con las que se habló (no cargar DNI ni teléfonos); y los mensajes del chat (sin cifrar: quien administre la base puede leerlos). **No** se versionan planillas reales ni dumps de la base: la flota se carga desde la app con "Importar planilla".
