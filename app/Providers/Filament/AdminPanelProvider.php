@@ -30,6 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName(config('app.name'))
+            ->favicon(asset('favicon.png'))
             ->login()
             ->passwordReset()
             ->profile(isSimple: false)
