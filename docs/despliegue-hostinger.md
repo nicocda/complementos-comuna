@@ -131,7 +131,7 @@ Para restaurar: `gunzip -c ~/backups/<archivo>.sql.gz | mysql -u <usuario> -p <b
 ## 6. Verificación
 
 - Abrir `https://gestion.cañadarosquin.gob.ar` → debe redirigir a `/admin/login`.
-- Entrar con el administrador, crear un usuario de prueba con rol *Encargado* y cargar un aviso. A los 1–2 minutos le tiene que llegar la notificación.
+- Entrar con el administrador, crear un usuario de prueba con rol *Encargado Maestranza* y cargar un aviso. A los 1–2 minutos le tiene que llegar la notificación.
 - `https://…/up` devuelve 200 (chequeo de salud de Laravel).
 - Revisar `storage/logs/laravel.log` si algo falla.
 

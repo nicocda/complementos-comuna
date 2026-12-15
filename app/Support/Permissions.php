@@ -34,6 +34,12 @@ final class Permissions
 
     public const PROPOSALS_APPROVE = 'propuestas.aprobar';
 
+    public const FUEL_VIEW = 'combustibles.ver';
+
+    public const FUEL_LOG = 'combustibles.cargar';
+
+    public const FUEL_MANAGE = 'combustibles.gestionar';
+
     public const ROLE_ADMIN = 'admin';
 
     public const ROLE_SUPERIOR = 'superior';
@@ -62,6 +68,9 @@ final class Permissions
             self::PROPOSALS_CREATE,
             self::PROPOSALS_MANAGE,
             self::PROPOSALS_APPROVE,
+            self::FUEL_VIEW,
+            self::FUEL_LOG,
+            self::FUEL_MANAGE,
         ];
     }
 
@@ -79,6 +88,7 @@ final class Permissions
                 self::PROPOSALS_VIEW,
                 self::PROPOSALS_CREATE,
                 self::PROPOSALS_APPROVE,
+                self::FUEL_VIEW,
             ],
             self::ROLE_SUPERVISOR => [
                 self::FLEET_VIEW,
@@ -89,6 +99,8 @@ final class Permissions
                 self::REPAIRS_TRACK,
                 self::PROPOSALS_VIEW,
                 self::PROPOSALS_CREATE,
+                self::FUEL_VIEW,
+                self::FUEL_LOG,
             ],
             self::ROLE_DRIVER => [
                 self::REPAIRS_REPORT,
@@ -109,7 +121,7 @@ final class Permissions
         return [
             self::ROLE_ADMIN => 'Administrador',
             self::ROLE_SUPERIOR => 'Superior',
-            self::ROLE_SUPERVISOR => 'Encargado',
+            self::ROLE_SUPERVISOR => 'Encargado Maestranza',
             self::ROLE_DRIVER => 'Conductor',
             self::ROLE_PLANNER => 'Planificación',
         ];
