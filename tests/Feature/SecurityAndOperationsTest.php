@@ -37,6 +37,13 @@ class SecurityAndOperationsTest extends TestCase
             ->assertHeader('X-Robots-Tag', 'noindex, nofollow');
     }
 
+    public function test_panel_uses_the_comuna_icon(): void
+    {
+        $this->get('/admin/login')->assertOk()->assertSee('/favicon.png', false);
+        $this->assertFileExists(public_path('favicon.png'));
+        $this->assertFileExists(public_path('favicon.ico'));
+    }
+
     public function test_scheduled_tasks_run_in_process(): void
     {
         $events = collect(app(Schedule::class)->events());

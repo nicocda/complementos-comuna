@@ -59,17 +59,26 @@ Reportado → Pendiente de aprobación → Autorizado → En reparación → Fin
 
 Cada cambio queda en el historial (quién, cuándo, comentario) y notifica a quien tiene que actuar: campanita del panel y email. Cada solicitud tiene además un botón "Enviar por WhatsApp" que arma el mensaje con el link.
 
+### Combustibles y lubricantes
+
+Registro de cargas por unidad, en reemplazo de la planilla mensual. Cada carga es una línea: fecha, unidad (o un concepto libre como "Pasto calles" o "Poda" cuando no hay unidad), producto, litros, origen y tarea.
+
+- **Productos**: gasoil, infinia diesel, nafta mezcla, nafta pura, nafta infinia, nafta súper y lubricantes (15W40, HIDRO 19, HIDRO 68, HIDRO ATF).
+- **Origen**: estación de servicio (por defecto) o una unidad de tipo Tanque (por ejemplo el Tanque Nº 27). Así el resumen no cuenta dos veces los litros: lo comprado en estación se separa de lo entregado desde el tanque.
+- **Resumen mensual**: totales por producto (comprado en estación, entregado desde tanque y consumo de unidades) y litros por unidad, con selector de mes.
+- Cualquier carga la puede corregir quien tiene permiso de cargar; solo el Administrador las borra.
+
 ## Roles
 
 | Rol | Puede |
 | --- | --- |
 | Administrador | Todo, incluida la gestión de usuarios |
-| Superior | Ver todo, autorizar, rechazar o devolver |
-| Encargado | Gestionar flota, cargar avisos, hacer informes, registrar seguimiento |
+| Superior | Ver todo, autorizar, rechazar o devolver; ver combustibles |
+| Encargado Maestranza | Gestionar flota, cargar avisos, hacer informes, registrar seguimiento, cargar y ver combustibles |
 | Conductor | Cargar avisos propios y ver solo los suyos (sin costos) |
 | Planificación | Cargar y gestionar propuestas |
 
-En Propuestas, además: Superior ve, carga, aprueba y rechaza; Encargado ve y carga; Conductor no tiene acceso.
+En Propuestas, además: Superior ve, carga, aprueba y rechaza; Encargado Maestranza ve y carga; Conductor no tiene acceso.
 
 Los permisos se definen en [app/Support/Permissions.php](app/Support/Permissions.php). Para agregar un módulo nuevo, sumá sus permisos con prefijo (`modulo.accion`) y corré `php artisan db:seed --class=RolesAndPermissionsSeeder`.
 

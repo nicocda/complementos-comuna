@@ -3,7 +3,7 @@ name: CI
 # Corre en cada pull request hacia main. Sin permisos de escritura ni acceso a secretos.
 on:
   pull_request:
-    branches: [main]
+    branches: [main, preprod]
 
 permissions:
   contents: read
