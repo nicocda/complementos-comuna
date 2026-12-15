@@ -104,8 +104,9 @@ class ProposalWorkflowTest extends TestCase
 
     public function test_action_owner_can_move_it_and_keep_the_logbook(): void
     {
-        $owner = $this->userWithRole(Permissions::ROLE_SUPERVISOR);
-        $outsider = $this->userWithRole(Permissions::ROLE_SUPERVISOR);
+        $owner = $this->userWithRole(Permissions::ROLE_SUPERIOR);
+        $outsider = $this->userWithRole(Permissions::ROLE_DRIVER);
+        $outsider->givePermissionTo(Permissions::PROPOSALS_VIEW);
         $proposal = Proposal::factory()->create();
         $action = $this->workflow->addAction($this->planner, $proposal, ['description' => 'Visitar el lugar', 'responsible_id' => $owner->id]);
 

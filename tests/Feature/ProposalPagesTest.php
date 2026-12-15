@@ -41,7 +41,7 @@ class ProposalPagesTest extends TestCase
         $this->actingAs($driver)->get('/admin/propuestas')->assertForbidden();
         $this->actingAs($driver)->get("/admin/propuestas/{$proposal->id}")->assertForbidden();
 
-        $viewer = $this->userWithRole(Permissions::ROLE_SUPERVISOR);
+        $viewer = $this->userWithRole(Permissions::ROLE_SUPERIOR);
         $this->actingAs($viewer)->get('/admin/propuestas')->assertOk();
         $this->actingAs($viewer)->get("/admin/propuestas/{$proposal->id}")->assertOk()->assertSee($proposal->title);
         $this->actingAs($viewer)->get("/admin/propuestas/{$proposal->id}/edit")->assertForbidden();
@@ -154,7 +154,9 @@ class ProposalPagesTest extends TestCase
     public function test_viewers_cannot_write(): void
     {
         $proposal = Proposal::factory()->create();
-        $this->actingAs($this->userWithRole(Permissions::ROLE_SUPERVISOR));
+        $viewer = $this->userWithRole(Permissions::ROLE_DRIVER);
+        $viewer->givePermissionTo(Permissions::PROPOSALS_VIEW);
+        $this->actingAs($viewer);
         $owner = ['ownerRecord' => $proposal, 'pageClass' => ViewProposal::class];
 
         Livewire::test(ViewProposal::class, ['record' => $proposal->id])->assertActionHidden('changeStatus');
@@ -165,7 +167,7 @@ class ProposalPagesTest extends TestCase
     public function test_assignee_can_move_own_action_but_not_edit_it(): void
     {
         $proposal = Proposal::factory()->create();
-        $assignee = $this->userWithRole(Permissions::ROLE_SUPERVISOR);
+        $assignee = $this->userWithRole(Permissions::ROLE_SUPERIOR);
         $action = app(ProposalWorkflow::class)->addAction(
             $this->userWithRole(Permissions::ROLE_PLANNER),
             $proposal,
@@ -188,7 +190,7 @@ class ProposalPagesTest extends TestCase
     {
         Proposal::factory()->create(['title' => 'Idea nueva']);
         Proposal::factory()->status(ProposalStatus::Approved)->create(['title' => 'Obra aprobada']);
-        $this->actingAs($this->userWithRole(Permissions::ROLE_SUPERVISOR));
+        $this->actingAs($this->userWithRole(Permissions::ROLE_SUPERIOR));
 
         $this->get('/admin/propuestas/tablero')
             ->assertOk()

@@ -42,7 +42,7 @@ class AccessControlTest extends TestCase
 
     public function test_active_user_with_role_enters_panel(): void
     {
-        $this->actingAs($this->userWithRole(Permissions::ROLE_DRIVER))->get('/admin')->assertOk();
+        $this->actingAs($this->userWithRole(Permissions::ROLE_DRIVER))->get('/admin/reparaciones')->assertOk();
     }
 
     public function test_resource_pages_respect_permissions(): void

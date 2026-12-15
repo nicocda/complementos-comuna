@@ -97,8 +97,6 @@ final class Permissions
                 self::REPAIRS_REPORT,
                 self::REPAIRS_ASSESS,
                 self::REPAIRS_TRACK,
-                self::PROPOSALS_VIEW,
-                self::PROPOSALS_CREATE,
                 self::FUEL_VIEW,
                 self::FUEL_LOG,
             ],

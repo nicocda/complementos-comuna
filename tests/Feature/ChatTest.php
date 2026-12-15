@@ -185,7 +185,7 @@ class ChatTest extends TestCase
             ->assertDontSee('Canal general');
 
         $this->assertTrue($this->beto->refresh()->isOnline());
-        $this->get('/admin')->assertOk()->assertSee('Chat (1 sin leer)');
+        $this->get('/admin/reparaciones')->assertOk()->assertSee('Chat (1 sin leer)');
     }
 
     public function test_floating_window_reads_only_what_it_shows(): void
