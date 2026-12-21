@@ -37,10 +37,10 @@ class RepairRequestForm
                         }
 
                         // Pre-select the driver when the unit has exactly one assigned.
-                        $drivers = Unit::query()->find($state)?->drivers()->where('is_active', true)->pluck('drivers.id');
+                        $driverId = Unit::query()->find($state)?->soleActiveDriverId();
 
-                        if ($drivers?->count() === 1) {
-                            $set('driver_id', $drivers->first());
+                        if ($driverId !== null) {
+                            $set('driver_id', $driverId);
                         }
                     }),
                 Select::make('driver_id')

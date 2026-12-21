@@ -4,6 +4,12 @@ namespace App\Filament\Resources\Units\Tables;
 
 use App\Enums\UnitStatus;
 use App\Enums\UnitType;
+use App\Filament\Resources\FuelEntries\FuelEntryResource;
+use App\Filament\Resources\RepairRequests\RepairRequestResource;
+use App\Models\FuelEntry;
+use App\Models\RepairRequest;
+use App\Models\Unit;
+use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -50,6 +56,16 @@ class UnitsTable
                 SelectFilter::make('status')->label('Estado')->options(UnitStatus::class),
             ])
             ->recordActions([
+                Action::make('fuel')
+                    ->label('Cargar combustible')
+                    ->icon('heroicon-o-beaker')
+                    ->url(fn (Unit $record): string => FuelEntryResource::getUrl('create', ['unidad' => $record->getKey()]))
+                    ->visible(fn (): bool => auth()->user()?->can('create', FuelEntry::class) ?? false),
+                Action::make('repair')
+                    ->label('Solicitar reparación')
+                    ->icon('heroicon-o-wrench-screwdriver')
+                    ->url(fn (Unit $record): string => RepairRequestResource::getUrl('create', ['unidad' => $record->getKey()]))
+                    ->visible(fn (): bool => auth()->user()?->can('create', RepairRequest::class) ?? false),
                 EditAction::make(),
             ]);
     }

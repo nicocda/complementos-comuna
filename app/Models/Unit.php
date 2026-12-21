@@ -75,6 +75,16 @@ class Unit extends Model
     }
 
     /**
+     * The driver to pre-select when the unit has exactly one active driver assigned.
+     */
+    public function soleActiveDriverId(): ?int
+    {
+        $ids = $this->drivers()->where('drivers.is_active', true)->pluck('drivers.id');
+
+        return $ids->count() === 1 ? (int) $ids->first() : null;
+    }
+
+    /**
      * @return HasMany<RepairRequest, $this>
      */
     public function repairRequests(): HasMany
