@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Filament\Resources\RepairRequests\RepairRequestResource;
+use App\Models\FormSubmission;
 use App\Models\RepairRequest;
 
 /**
@@ -28,5 +29,18 @@ final class WhatsAppLink
         $lines[] = 'Ver detalle: '.RepairRequestResource::getUrl('view', ['record' => $request]);
 
         return 'https://wa.me/?text='.rawurlencode(implode("\n", $lines));
+    }
+
+    /**
+     * Opens the chat with the applicant (Argentine mobile: 54 9 + 10 digits) with the permit link.
+     */
+    public static function forPermit(FormSubmission $submission): string
+    {
+        $lines = [
+            "Comuna de Cañada Rosquín: tu inscripción N° {$submission->formattedNumber()} fue aprobada.",
+            'Tu oblea: '.$submission->permitUrl(),
+        ];
+
+        return 'https://wa.me/549'.$submission->applicant_phone.'?text='.rawurlencode(implode("\n", $lines));
     }
 }

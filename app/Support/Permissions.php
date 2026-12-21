@@ -40,6 +40,10 @@ final class Permissions
 
     public const FUEL_MANAGE = 'combustibles.gestionar';
 
+    public const FORMS_VIEW = 'formularios.ver';
+
+    public const FORMS_REVIEW = 'formularios.aprobar';
+
     public const ROLE_ADMIN = 'admin';
 
     public const ROLE_SUPERIOR = 'superior';
@@ -71,6 +75,8 @@ final class Permissions
             self::FUEL_VIEW,
             self::FUEL_LOG,
             self::FUEL_MANAGE,
+            self::FORMS_VIEW,
+            self::FORMS_REVIEW,
         ];
     }
 
