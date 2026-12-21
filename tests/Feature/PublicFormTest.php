@@ -124,7 +124,7 @@ class PublicFormTest extends TestCase
 
         $this->actingAs($this->userWithRole(Permissions::ROLE_ADMIN));
         $page = Livewire::test(ViewFormSubmission::class, ['record' => $submission->getKey()]);
-        $page->assertSee('AB123')->callAction('approve')->assertHasNoActionErrors();
+        $page->assertSee('AB123')->callAction('approve')->assertHasNoActionErrors()->assertRedirect();
 
         $this->assertSame(SubmissionStatus::Approved, $submission->refresh()->status);
         Notification::assertSentOnDemand(SubmissionApproved::class, function (SubmissionApproved $notification, array $channels, AnonymousNotifiable $to) {

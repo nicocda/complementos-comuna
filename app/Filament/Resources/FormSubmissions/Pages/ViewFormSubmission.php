@@ -121,6 +121,9 @@ class ViewFormSubmission extends ViewRecord
         }
 
         Notification::make()->title($successTitle)->success()->send();
+
+        // Reload: the detail was built for the previous status.
+        $this->redirect(FormSubmissionResource::getUrl('view', ['record' => $this->record]));
     }
 
     private function submission(): FormSubmission
