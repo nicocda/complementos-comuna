@@ -34,7 +34,6 @@ class ScooterPermitForm extends PublicForm
                 new FormField('document', 'DNI', ['required', 'digits_between:7,8'], help: 'Solo números.', inputMode: 'numeric',
                     normalize: fn (string $value): string => (string) preg_replace('/[\s.]/', '', $value)),
                 new FormField('address', 'Domicilio', $text(150), autocomplete: 'street-address', normalize: $trim),
-                new FormField('city', 'Localidad', $text(), autocomplete: 'address-level2', normalize: $trim),
             ],
             'Contacto' => [
                 new FormField('email', 'Email', ['required', 'string', 'email', 'max:150'], type: 'email', help: 'Acá te llega la oblea.', autocomplete: 'email', normalize: $trim),

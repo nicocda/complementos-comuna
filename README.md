@@ -72,7 +72,7 @@ Registro de cargas por unidad, en reemplazo de la planilla mensual. Cada carga e
 
 Páginas públicas, sin usuario, en `/formularios/<nombre>`. El primero es `oblea-monopatin`:
 
-1. La persona carga sus datos, los del vehículo y el certificado de capacitación (PDF o foto, hasta 5 MB) y acepta el aviso de datos personales.
+1. La persona (de Cañada Rosquín) carga sus datos, los del vehículo y el certificado de capacitación (PDF o foto, hasta 5 MB) y acepta el aviso de datos personales.
 2. En el panel, *Formularios → Inscripciones*, se revisa y se **aprueba** o **rechaza** (con motivo). En ambos casos se le avisa por email.
 3. Al aprobar se genera la oblea con código QR (`/oblea/<código>`). Al escanearla muestra si está vigente, con nombre, últimos tres números del DNI y datos del vehículo.
 4. Una oblea aprobada se puede **anular**, reenviar por email o mandar por WhatsApp (botón que abre el chat; no es envío automático).

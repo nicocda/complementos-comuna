@@ -43,7 +43,6 @@ class PublicFormTest extends TestCase
             'last_name' => 'Prueba',
             'document' => '30.123.456',
             'address' => 'Calle Falsa 123',
-            'city' => 'Cañada Rosquín',
             'email' => 'ana@example.com',
             'phone' => '+54 9 3401 123456',
             'brand' => 'Marca',
