@@ -68,6 +68,19 @@ Registro de cargas por unidad, en reemplazo de la planilla mensual. Cada carga e
 - **Resumen mensual**: totales por producto (comprado en estación, entregado desde tanque y consumo de unidades) y litros por unidad, con selector de mes.
 - Cualquier carga la puede corregir quien tiene permiso de cargar; solo el Administrador las borra.
 
+### Formularios para la comunidad
+
+Páginas públicas, sin usuario, en `/formularios/<nombre>`. El primero es `oblea-monopatin`:
+
+1. La persona (de Cañada Rosquín) carga sus datos, los del vehículo y el certificado de capacitación (PDF o foto, hasta 5 MB) y acepta el aviso de datos personales.
+2. En el panel, *Formularios → Inscripciones*, se revisa y se **aprueba** o **rechaza** (con motivo). En ambos casos se le avisa por email.
+3. Al aprobar se genera la oblea con código QR (`/oblea/<código>`). Al escanearla muestra si está vigente, con nombre, últimos tres números del DNI y datos del vehículo.
+4. Una oblea aprobada se puede **anular**, reenviar por email o mandar por WhatsApp (botón que abre el chat; no es envío automático).
+
+Las respuestas se exportan a planilla desde el listado. Por ahora solo el rol Administrador ve y aprueba.
+
+**Agregar un formulario**: crear una clase que extienda `App\PublicForms\PublicForm` y sumarla en `FormRegistry`. No requiere migración.
+
 ## Roles
 
 | Rol | Puede |
@@ -113,4 +126,4 @@ Ver [docs/despliegue-hostinger.md](docs/despliegue-hostinger.md).
 
 ## Datos personales
 
-La base contiene nombres de empleados, asignaciones de vehículos y patentes; en la bitácora de propuestas, nombres de las personas con las que se habló (no cargar DNI ni teléfonos); y los mensajes del chat (sin cifrar: quien administre la base puede leerlos). **No** se versionan planillas reales ni dumps de la base: la flota se carga desde la app con "Importar planilla".
+La base contiene nombres de empleados, asignaciones de vehículos y patentes; en la bitácora de propuestas, nombres de las personas con las que se habló (no cargar DNI ni teléfonos); y los mensajes del chat (sin cifrar: quien administre la base puede leerlos); y los datos de vecinos que completan los formularios públicos (DNI, domicilio, email, celular y certificados adjuntos, guardados fuera de la web). Todavía no hay borrado automático de esos datos. **No** se versionan planillas reales ni dumps de la base: la flota se carga desde la app con "Importar planilla".
